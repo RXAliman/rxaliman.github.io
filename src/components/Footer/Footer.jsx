@@ -30,7 +30,7 @@ const getTimeAgo = (dateString) => {
 
 const Footer = () => {
   const [lastUpdated, setLastUpdated] = useState('recently');
-  const [commitUrl, setCommitUrl] = useState('https://github.com/RXAliman/rxaliman.github.io/commits/gh-pages');
+  const [commitUrl, setCommitUrl] = useState('https://github.com/RXAliman/rxaliman.github.io/commits/main');
 
   useEffect(() => {
     let isMounted = true;
