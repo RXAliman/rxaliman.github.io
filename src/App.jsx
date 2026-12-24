@@ -8,6 +8,7 @@ const LinksPage = lazy(() => import('./pages/Links/Links'));
 const ProjectsPage = lazy(() => import('./pages/Projects/Projects'));
 const ProjectDetail = lazy(() => import('./pages/Projects/ProjectDetail'));
 const CertPage = lazy(() => import('./pages/Cert/Cert'));
+const MerryChristmasPage = lazy(() => import('./pages/MerryChristmas/MerryChristmas'));
 const NotFoundPage = lazy(() => import('./pages/NotFound/NotFound'));
 
 import useSmoothScroll from './hooks/useSmoothScroll'
@@ -48,6 +49,7 @@ const App = () => {
         <Suspense fallback={null}>
           <Routes>
           <Route path="/404" element={<NotFoundPage />} />
+          <Route path="/merry-christmas" element={<MerryChristmasPage />} />
           <Route path="*" element={
             <PageWrapper>
               <Routes>

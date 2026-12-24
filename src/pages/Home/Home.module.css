@@ -49,6 +49,21 @@
   text-decoration: none;
 }
 
+.socialIconPrimary {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  border-color: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+}
+
+.socialIconPrimary:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  border-color: #fca5a5;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.45);
+  transform: translateY(-2px);
+}
+
 /* ===== Section Container ===== */
 .sectionContainer {
   @apply p-4 md:p-5 lg:p-[28px];
@@ -766,6 +781,20 @@
   border-color: #14b8a6 !important;
   color: #14b8a6 !important;
   background: rgba(20, 184, 166, 0.08) !important;
+}
+
+:global(.lightMode) .socialIconPrimary {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+  border-color: #b91c1c !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(185, 28, 28, 0.25) !important;
+}
+
+:global(.lightMode) .socialIconPrimary:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%) !important;
+  border-color: #991b1b !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(185, 28, 28, 0.35) !important;
 }
 
 :global(.lightMode) .heroDot {

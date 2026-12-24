@@ -1,0 +1,811 @@
+/* ===== Page Background ===== */
+.page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background: radial-gradient(circle at 50% 35%, #dc2626 0%, #b91c1c 48%, #7f1d1d 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ===== Decorative CSS Snowflakes ===== */
+.snowLayer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: #ffffff;
+  filter: blur(0.4px);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  50% {
+    transform: translate3d(18px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-12px, 105vh, 0);
+  }
+}
+
+/* ===== Stage 1: Gift Selection ===== */
+.chooseStage {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
+  padding: 40px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.stageFadeOut {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.headerFade {
+  opacity: 0.25;
+  transform: translateY(-6px);
+}
+
+/* ===== Christmas Lights Frame ===== */
+.lightsFrame {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 42px;
+}
+
+.lightsFrameSquare {
+  padding: 28px;
+}
+
+.lightsWire {
+  position: absolute;
+  inset: 14px;
+  border: 2px solid rgba(22, 52, 32, 0.72);
+  border-radius: 18px;
+  pointer-events: none;
+  box-shadow: inset 0 0 18px rgba(254, 240, 138, 0.08);
+}
+
+.lightsTop,
+.lightsBottom {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.lightsTop {
+  top: 0;
+}
+
+.lightsBottom {
+  bottom: 0;
+}
+
+.lightsLeft,
+.lightsRight {
+  position: absolute;
+  top: 26px;
+  bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  pointer-events: none;
+}
+
+.lightsLeft {
+  left: 0;
+}
+
+.lightsRight {
+  right: 0;
+}
+
+.lightsFrameSquare .lightsLeft,
+.lightsFrameSquare .lightsRight {
+  top: 30px;
+  bottom: 30px;
+  justify-content: space-between;
+}
+
+.lightBulbWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bulb_top {
+  flex-direction: column-reverse;
+}
+
+.bulb_bottom {
+  flex-direction: column;
+}
+
+.bulb_left {
+  flex-direction: row-reverse;
+}
+
+.bulb_right {
+  flex-direction: row;
+}
+
+.lightSocket {
+  background: #14532d;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.bulb_top .lightSocket,
+.bulb_bottom .lightSocket {
+  width: 6px;
+  height: 5px;
+}
+
+.bulb_left .lightSocket,
+.bulb_right .lightSocket {
+  width: 5px;
+  height: 6px;
+}
+
+.lightBulb {
+  display: block;
+  border-radius: 50%;
+  background: var(--bulb-color);
+  box-shadow:
+    0 0 8px 2px var(--bulb-color),
+    0 0 18px 4px color-mix(in srgb, var(--bulb-color) 65%, transparent);
+  animation: lightTwinkle 1.6s ease-in-out infinite alternate;
+  animation-delay: var(--bulb-delay);
+}
+
+.bulb_top .lightBulb,
+.bulb_bottom .lightBulb {
+  width: 10px;
+  height: 13px;
+}
+
+.bulb_left .lightBulb,
+.bulb_right .lightBulb {
+  width: 13px;
+  height: 10px;
+}
+
+@keyframes lightTwinkle {
+  0% {
+    opacity: 0.55;
+    filter: brightness(0.85);
+    box-shadow:
+      0 0 5px 1px var(--bulb-color),
+      0 0 10px 2px color-mix(in srgb, var(--bulb-color) 40%, transparent);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1.2);
+    box-shadow:
+      0 0 10px 3px var(--bulb-color),
+      0 0 22px 6px color-mix(in srgb, var(--bulb-color) 75%, transparent);
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.1rem, 5.6vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(69, 10, 10, 0.35);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.02em;
+}
+
+/* ===== Gifts Row ===== */
+.giftsRow {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(24px, 6vw, 64px);
+  flex-wrap: wrap;
+}
+
+.giftButton {
+  position: relative;
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 44px 12px 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.giftButton:focus-visible .giftBox {
+  outline: 3px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 10px;
+  border-radius: 12px;
+}
+
+.giftButton:not(:disabled):hover {
+  transform: translateY(-10px);
+}
+
+.giftButton:not(:disabled):hover .giftLid {
+  transform: translateY(-5px) rotate(-2deg);
+}
+
+.giftButton:not(:disabled):active {
+  transform: translateY(-4px) scale(0.98);
+}
+
+/* ===== Gift Box Anatomy ===== */
+.giftBox {
+  position: relative;
+  width: 136px;
+  height: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transform-origin: bottom center;
+}
+
+.giftLid {
+  position: relative;
+  z-index: 3;
+  width: 148px;
+  height: 30px;
+  border-radius: 7px 7px 4px 4px;
+  background: var(--lid-bg);
+  box-shadow: var(--lid-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: bottom left;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.giftBow {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  width: 104px;
+  height: 48px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(69, 10, 10, 0.28));
+}
+
+.lidRibbonVertical {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  background: var(--ribbon-v);
+}
+
+.giftBody {
+  position: relative;
+  z-index: 2;
+  width: 128px;
+  height: 100px;
+  border-radius: 0 0 10px 10px;
+  background: var(--body-bg);
+  box-shadow: var(--body-shadow);
+  overflow: hidden;
+}
+
+.bodyInnerGlow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(253, 224, 71, 0.85) 0%, rgba(253, 224, 71, 0) 68%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bodyRibbonVertical {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 24px;
+  transform: translateX(-50%);
+  background: var(--ribbon-v);
+}
+
+.bodyRibbonHorizontal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 22px;
+  transform: translateY(-50%);
+  background: var(--ribbon-h);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+.giftShadow {
+  position: absolute;
+  bottom: -10px;
+  width: 124px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(69, 10, 10, 0.42);
+  filter: blur(6px);
+  z-index: 1;
+}
+
+/* ===== Gift Color Variants: Red, Blue, Yellow ===== */
+.gift_red {
+  --lid-bg: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+  --body-bg: linear-gradient(180deg, #991b1b 0%, #dc2626 16%, #b91c1c 100%);
+  --lid-shadow:
+    0 0 0 1.5px rgba(255, 255, 255, 0.45),
+    0 5px 10px rgba(69, 10, 10, 0.28),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+  --body-shadow:
+    0 0 0 1.5px rgba(255, 255, 255, 0.32),
+    0 18px 34px rgba(69, 10, 10, 0.42),
+    inset 0 6px 8px rgba(0, 0, 0, 0.12);
+  --ribbon-v: linear-gradient(90deg, #e2e8f0 0%, #ffffff 48%, #e2e8f0 100%);
+  --ribbon-h: linear-gradient(180deg, #e2e8f0 0%, #ffffff 48%, #e2e8f0 100%);
+}
+
+.gift_blue {
+  --lid-bg: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+  --body-bg: linear-gradient(180deg, #1d4ed8 0%, #3b82f6 16%, #2563eb 100%);
+  --lid-shadow:
+    0 5px 10px rgba(15, 23, 42, 0.28),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+  --body-shadow:
+    0 18px 34px rgba(15, 23, 42, 0.38),
+    inset 0 6px 8px rgba(0, 0, 0, 0.12);
+  --ribbon-v: linear-gradient(90deg, #e2e8f0 0%, #ffffff 48%, #e2e8f0 100%);
+  --ribbon-h: linear-gradient(180deg, #e2e8f0 0%, #ffffff 48%, #e2e8f0 100%);
+}
+
+.gift_yellow {
+  --lid-bg: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+  --body-bg: linear-gradient(180deg, #ca8a04 0%, #fde047 16%, #facc15 100%);
+  --lid-shadow:
+    0 5px 10px rgba(69, 10, 10, 0.24),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.08);
+  --body-shadow:
+    0 18px 34px rgba(69, 10, 10, 0.35),
+    inset 0 6px 8px rgba(0, 0, 0, 0.1);
+  --ribbon-v: linear-gradient(90deg, #b91c1c 0%, #ef4444 48%, #b91c1c 100%);
+  --ribbon-h: linear-gradient(180deg, #b91c1c 0%, #ef4444 48%, #b91c1c 100%);
+}
+
+/* ===== Opening Glow & Sparkle Burst ===== */
+.giftGlow {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: 180px;
+  height: 180px;
+  transform: translate(-50%, -50%) scale(0.3);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.9) 0%, rgba(253, 224, 71, 0.35) 38%, rgba(253, 224, 71, 0) 70%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.giftBurst {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.particle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+/* ===== Gift Selection States & Animations ===== */
+.giftDismissed {
+  opacity: 0;
+  transform: scale(0.84) translateY(12px);
+  pointer-events: none;
+}
+
+.giftOpening {
+  z-index: 5;
+  transform: scale(1.12);
+}
+
+.giftOpening .giftBox {
+  animation: boxAnticipate 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.giftOpening .giftLid {
+  animation: lidPopOpen 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards;
+}
+
+.giftOpening .giftGlow {
+  animation: glowBloom 0.9s ease-out 0.32s forwards;
+}
+
+.giftOpening .bodyInnerGlow {
+  animation: innerGlowIn 0.55s ease-out 0.35s forwards;
+}
+
+.giftOpening .particle {
+  animation: particlePop 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(0.34s + var(--delay));
+}
+
+@keyframes boxAnticipate {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  8% {
+    transform: rotate(-5deg) scale(1.03);
+  }
+  16% {
+    transform: rotate(5deg) scale(1.05);
+  }
+  24% {
+    transform: rotate(-3deg) scale(1.02);
+  }
+  28% {
+    transform: rotate(0deg) scale(1.08, 0.92);
+  }
+  36% {
+    transform: rotate(0deg) scale(0.97, 1.06);
+  }
+  50% {
+    transform: rotate(0deg) scale(1, 1);
+  }
+  100% {
+    transform: rotate(0deg) scale(1.02);
+  }
+}
+
+@keyframes lidPopOpen {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  45% {
+    transform: translate3d(-10px, -110px, 0) rotate(-26deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-32px, -155px, 0) rotate(-42deg);
+    opacity: 0;
+  }
+}
+
+@keyframes glowBloom {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(-50%, -58%) scale(1.25);
+  }
+  100% {
+    opacity: 0.7;
+    transform: translate(-50%, -62%) scale(1.55);
+  }
+}
+
+@keyframes innerGlowIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes particlePop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.3);
+  }
+}
+
+/* ===== Stage 2: Reveal Page ===== */
+.revealedStage {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  padding: 40px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.stageFadeIn {
+  position: absolute;
+  inset: 0;
+  bottom: 84px;
+  animation: revealFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.stageVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes revealFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.revealContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+}
+
+.revealTitle {
+  margin: 0;
+  font-size: clamp(2rem, 5.5vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(69, 10, 10, 0.35);
+}
+
+.qrCard {
+  width: min(260px, 70vw);
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 18px 36px rgba(69, 10, 10, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.qrImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.qrFallback {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #7f1d1d;
+  text-align: center;
+  padding: 12px;
+  border: 2px dashed rgba(185, 28, 28, 0.35);
+  border-radius: 10px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.audioPlayer {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(69, 10, 10, 0.28);
+}
+
+/* ===== Footer Override (Readable on Red Background in Both Themes) ===== */
+.footerWrapper {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 0 20px 24px;
+}
+
+.footerWrapper footer,
+:global(.lightMode) .footerWrapper footer {
+  margin-top: 12px !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.footerWrapper footer a,
+:global(.lightMode) .footerWrapper footer a {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.footerWrapper footer a:hover,
+:global(.lightMode) .footerWrapper footer a:hover {
+  color: #ffffff !important;
+}
+
+.footerWrapper footer img,
+:global(.lightMode) .footerWrapper footer img {
+  filter: none !important;
+  opacity: 0.92;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .chooseStage {
+    gap: 40px;
+    padding: 32px 16px 16px;
+  }
+
+  .lightsFrame {
+    padding: 24px 30px;
+  }
+
+  .lightsFrameSquare {
+    padding: 24px;
+  }
+
+  .lightsWire {
+    inset: 12px;
+    border-radius: 14px;
+  }
+
+  .lightsTop,
+  .lightsBottom {
+    left: 22px;
+    right: 22px;
+  }
+
+  .lightsLeft,
+  .lightsRight {
+    top: 22px;
+    bottom: 22px;
+  }
+
+  .bulb_top .lightBulb,
+  .bulb_bottom .lightBulb {
+    width: 8px;
+    height: 10px;
+  }
+
+  .bulb_left .lightBulb,
+  .bulb_right .lightBulb {
+    width: 10px;
+    height: 8px;
+  }
+
+  .giftsRow {
+    gap: 18px;
+  }
+
+  .giftButton {
+    padding: 36px 4px 12px;
+  }
+
+  .giftBox {
+    width: 108px;
+    height: 104px;
+  }
+
+  .giftLid {
+    width: 118px;
+    height: 24px;
+  }
+
+  .giftBow {
+    bottom: 20px;
+    width: 84px;
+    height: 40px;
+  }
+
+  .giftBody {
+    width: 102px;
+    height: 80px;
+  }
+
+  .lidRibbonVertical,
+  .bodyRibbonVertical {
+    width: 18px;
+  }
+
+  .bodyRibbonHorizontal {
+    height: 18px;
+  }
+
+  .giftShadow {
+    width: 98px;
+  }
+}
+
+/* ===== Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    animation: none;
+    display: none;
+  }
+
+  .lightBulb {
+    animation: none;
+    opacity: 1;
+  }
+
+  .giftButton,
+  .giftLid,
+  .chooseStage,
+  .header {
+    transition-duration: 0.15s;
+  }
+}

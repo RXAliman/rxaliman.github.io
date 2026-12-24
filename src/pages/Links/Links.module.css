@@ -200,6 +200,36 @@
   color: rgba(255, 255, 255, 0.6);
 }
 
+.linkCardPrimary {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  border-color: #ef4444;
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.3);
+}
+
+.linkCardPrimary:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  border-color: #fca5a5;
+  box-shadow: 0 8px 24px rgba(220, 38, 38, 0.42);
+  transform: translateY(-2px);
+}
+
+.linkCardPrimary .linkCardTitle {
+  color: #ffffff;
+}
+
+.linkCardPrimary .linkCardDesc {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.linkCardPrimary .linkCardArrow {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 1.25rem;
+}
+
+.linkCardPrimary:hover .linkCardArrow {
+  color: #ffffff;
+}
+
 /* ===== Get in Touch ===== */
 .getInTouch {
   background: rgba(255, 255, 255, 0.03);
@@ -535,6 +565,34 @@
 
 :global(.lightMode) .linkCard:hover .linkCardArrow {
   color: rgba(0, 0, 0, 0.7) !important;
+}
+
+:global(.lightMode) .linkCardPrimary {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+  border-color: #b91c1c !important;
+  box-shadow: 0 6px 18px rgba(185, 28, 28, 0.22) !important;
+}
+
+:global(.lightMode) .linkCardPrimary:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%) !important;
+  border-color: #991b1b !important;
+  box-shadow: 0 8px 22px rgba(185, 28, 28, 0.32) !important;
+}
+
+:global(.lightMode) .linkCardPrimary .linkCardTitle {
+  color: #ffffff !important;
+}
+
+:global(.lightMode) .linkCardPrimary .linkCardDesc {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+:global(.lightMode) .linkCardPrimary .linkCardArrow {
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+:global(.lightMode) .linkCardPrimary:hover .linkCardArrow {
+  color: #ffffff !important;
 }
 
 :global(.lightMode) .getInTouch {

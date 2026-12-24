@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import styles from "./Links.module.css";
 import profilePic from "../../assets/images/cG9naQ==.webp";
 import qrCode from "../../assets/images/qr-code.png";
-import { FaLinkedinIn, FaFacebookF, FaInstagram } from "react-icons/fa";
+import { FaLinkedinIn, FaFacebookF, FaInstagram, FaGift } from "react-icons/fa";
 import { HiOutlineExternalLink, HiOutlineMail } from "react-icons/hi";
 import { IoLocationOutline, IoQrCodeOutline, IoCopyOutline } from "react-icons/io5";
 import { FiSend, FiShare2 } from "react-icons/fi";
@@ -19,6 +19,13 @@ const SOCIAL_LINKS = [
 ];
 
 const LINK_CARDS = [
+  {
+    title: "Merry Christmas!",
+    description: "Click here if you want gift hehe",
+    url: "/merry-christmas",
+    primary: true,
+    icon: FaGift,
+  },
   {
     title: "Portfolio",
     description: "Personal website & portfolio",
@@ -152,19 +159,21 @@ const LinksPage = () => {
           <section className={styles.linkCards}>
             {LINK_CARDS.map((card) => {
               const isInternal = card.url.startsWith('/');
+              const CardIcon = card.icon || HiOutlineExternalLink;
+              const cardClassName = `${styles.linkCard} ${card.primary ? styles.linkCardPrimary : ""}`;
 
               if (isInternal) {
                 return (
                   <Link
                     key={card.title}
                     to={card.url}
-                    className={styles.linkCard}
+                    className={cardClassName}
                   >
                     <div className={styles.linkCardContent}>
                       <span className={styles.linkCardTitle}>{card.title}</span>
                       <span className={styles.linkCardDesc}>{card.description}</span>
                     </div>
-                    <HiOutlineExternalLink className={styles.linkCardArrow} />
+                    <CardIcon className={styles.linkCardArrow} />
                   </Link>
                 );
               }
@@ -175,13 +184,13 @@ const LinksPage = () => {
                   href={card.url}
                   target={card.newTab ? "_blank" : undefined}
                   rel={card.newTab ? "noopener noreferrer" : undefined}
-                  className={styles.linkCard}
+                  className={cardClassName}
                 >
                   <div className={styles.linkCardContent}>
                     <span className={styles.linkCardTitle}>{card.title}</span>
                     <span className={styles.linkCardDesc}>{card.description}</span>
                   </div>
-                  <HiOutlineExternalLink className={styles.linkCardArrow} />
+                  <CardIcon className={styles.linkCardArrow} />
                 </a>
               );
             })}

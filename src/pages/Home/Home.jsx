@@ -10,7 +10,7 @@ import jpcsOcsLogo from '../../assets/images/jpcs-ocs.webp';
 import ocsLogo from '../../assets/images/ocs.webp';
 import { FEATURED_PROJECTS } from '../Projects/projectsData';
 import Footer from '../../components/Footer/Footer';
-import { FaGithub, FaLinkedinIn, FaFacebookF, FaLink } from "react-icons/fa";
+import { FaGithub, FaLinkedinIn, FaFacebookF, FaLink, FaGift } from "react-icons/fa";
 import { HiOutlineExternalLink, HiChevronLeft, HiChevronRight, HiChevronUp, HiCheck } from "react-icons/hi";
 import ThemeToggle from '../../components/ThemeToggle/ThemeToggle';
 import Lightbox from '../../components/Lightbox/Lightbox';
@@ -23,6 +23,7 @@ const SOCIAL_LINKS = [
   { icon: FaLinkedinIn, url: "https://www.linkedin.com/in/rxaliman", label: "LinkedIn" },
   { icon: FaFacebookF, url: "https://www.facebook.com/rovicxavier", label: "Facebook" },
   { icon: FaLink, url: "/links", label: "View other links" },
+  { icon: FaGift, url: "/merry-christmas", label: "Merry Christmas!", primary: true },
 ];
 
 const SUBTITLE_PHRASES = [
@@ -159,11 +160,12 @@ export default function HomePage() {
         <nav className={styles.socialIcons} aria-label="Social media links">
           {SOCIAL_LINKS.map((social) => {
             const isInternal = social.url.startsWith('/');
+            const iconClassName = `${styles.socialIcon} ${social.primary ? styles.socialIconPrimary : ''}`;
             return isInternal ? (
               <Link
                 key={social.label}
                 to={social.url}
-                className={styles.socialIcon}
+                className={iconClassName}
                 aria-label={social.label}
                 title={social.label}
               >
@@ -175,7 +177,7 @@ export default function HomePage() {
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.socialIcon}
+                className={iconClassName}
                 aria-label={social.label}
                 title={social.label}
               >
