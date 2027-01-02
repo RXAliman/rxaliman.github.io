@@ -329,7 +329,7 @@ export default function HomePage() {
             <div className={styles.entriesList}>
               {/* Full-Stack Software Developer Intern */}
               <div className={styles.entryCard}>
-                <img src={nimbusLogo} alt="Nimbus Solutions" className={styles.entryLogo} draggable="false" loading="lazy" width="40" height="40" />
+                <a href="https://nimbus-solutions.tech" target="_blank"><img src={nimbusLogo} alt="Nimbus Solutions" className={styles.entryLogo} draggable="false" loading="lazy" width="40" height="40" /></a>
                 <div className={styles.entryContent}>
                   <div className={styles.entryHeader}>
                     <div className={styles.entryHeaderText}>
@@ -375,7 +375,7 @@ export default function HomePage() {
             <div className={styles.entriesList}>
               {/* Valedictorian */}
               <div className={styles.entryCard}>
-                <img src={olopscCbmseLogo} alt="OLOPSC CBMSE" className={styles.entryLogo} draggable="false" loading="lazy" width="40" height="40" />
+                <a href="https://www.olopsc.edu.ph/college" target="_blank"><img src={olopscCbmseLogo} alt="OLOPSC CBMSE" className={styles.entryLogo} draggable="false" loading="lazy" width="40" height="40" /></a>
                 <div className={styles.entryContent}>
                   <div className={styles.entryHeader}>
                     <div className={styles.entryHeaderText}>
@@ -392,7 +392,7 @@ export default function HomePage() {
 
               {/* Scholarship */}
               <div className={styles.entryCard}>
-                <img src={olopscLogo} alt="OLOPSC" className={styles.entryLogo} draggable="false" loading="lazy" width="40" height="40" />
+                <a href="https://www.olopsc.edu.ph/" target="_blank"><img src={olopscLogo} alt="OLOPSC" className={styles.entryLogo} draggable="false" loading="lazy" width="40" height="40" /></a>
                 <div className={styles.entryContent}>
                   <div className={styles.entryHeader}>
                     <div className={styles.entryHeaderText}>

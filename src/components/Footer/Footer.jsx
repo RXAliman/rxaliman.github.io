@@ -30,7 +30,6 @@ const getTimeAgo = (dateString) => {
 
 const Footer = () => {
   const [lastUpdated, setLastUpdated] = useState('recently');
-  const [commitUrl, setCommitUrl] = useState('https://github.com/RXAliman/rxaliman.github.io/commits/main');
 
   useEffect(() => {
     let isMounted = true;
@@ -38,11 +37,9 @@ const Footer = () => {
     const fetchCommit = async () => {
       try {
         let res = await fetch('https://api.github.com/repos/RXAliman/rxaliman.github.io/commits?sha=gh-pages&per_page=1');
-        let branch = 'gh-pages';
 
         if (!res.ok) {
           res = await fetch('https://api.github.com/repos/RXAliman/rxaliman.github.io/commits?sha=main&per_page=1');
-          branch = 'main';
         }
 
         if (res.ok) {
@@ -50,7 +47,6 @@ const Footer = () => {
           if (isMounted && data && data.length > 0) {
             const commitDate = data[0].commit.committer?.date || data[0].commit.author?.date;
             setLastUpdated(getTimeAgo(commitDate));
-            setCommitUrl(`https://github.com/RXAliman/rxaliman.github.io/commits/${branch}`);
           }
         } else {
           if (isMounted) setLastUpdated('recently');
@@ -79,7 +75,7 @@ const Footer = () => {
       <span>
         Last updated{' '}
         <a
-          href={commitUrl}
+          href="https://github.com/RXAliman/rxaliman.github.io/commits/main"
           target="_blank"
           rel="noopener noreferrer"
           className={styles.footerLink}
